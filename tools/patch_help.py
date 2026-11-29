@@ -125,20 +125,8 @@ WORK = r"""<script>/* BK-HELP */
 """ + COMMON + r"""
 function named(){try{return !!(localStorage.getItem('dutyName')||'').trim()}catch(e){return false}}
 var hero=document.querySelector('header.hero .hero-in')||document.querySelector('header.hero');
-if(hero){if(getComputedStyle(hero).position==='static')hero.style.position='relative';var b=E('button','bkhq','?');b.type='button';b.setAttribute('aria-label','Help');b.style.cssText='top:50%;right:.8rem;transform:translateY(-50%);pointer-events:auto';b.onclick=function(){var ov=mk();personalCard(ov,null,null)};hero.appendChild(b);ST()}
-var h1=null,h2=null;
-function hints(){var d=L();
- if(named()){if(h1&&h1.parentNode)h1.parentNode.removeChild(h1);if(h2&&h2.parentNode)h2.parentNode.removeChild(h2);h1=h2=null;return}
- var a=document.getElementById('addh'),m=document.getElementById('mycard');
- if(a&&!h1){h1=E('div','bkhint');a.insertAdjacentElement('afterend',h1)}
- if(m&&!h2){h2=E('div','bkhint');m.parentNode.insertBefore(h2,m)}
- if(h1)h1.innerHTML=d.h_duty;if(h2)h2.innerHTML=d.h_set}
-ST();hints();
-setTimeout(function(){try{var nm=named(),tb=document.querySelector('.tab[data-tab="'+(nm?'duty':'set')+'"]');if(tb)tb.click();
- var el=nm?(document.getElementById('addh')||{}).parentElement:document.getElementById('mycard');if(nm&&el&&!el.classList.contains('card'))el=document.getElementById('addh').closest('.card');
- if(el){el.style.animationIterationCount=nm?'2':'3';el.classList.remove('mcflash');void el.offsetWidth;el.classList.add('mcflash');setTimeout(function(){el.classList.remove('mcflash');el.style.animationIterationCount=''},2600)}}catch(e){}},400);
-document.addEventListener('click',function(){setTimeout(hints,80)},true);
-document.addEventListener('input',function(){setTimeout(hints,80)},true);
+if(hero){if(getComputedStyle(hero).position==='static')hero.style.position='relative';var b=E('button','bkhq','?');b.type='button';b.setAttribute('aria-label','Help');b.style.cssText='top:50%;left:.8rem;transform:translateY(-50%);pointer-events:auto';b.onclick=function(){var ov=mk();personalCard(ov,null,null)};hero.appendChild(b);ST()}
+ST();
 }catch(e){}})();
 </script>"""
 
