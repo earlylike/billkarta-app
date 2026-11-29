@@ -134,6 +134,9 @@ function hints(){var d=L();
  if(m&&!h2){h2=E('div','bkhint');m.parentNode.insertBefore(h2,m)}
  if(h1)h1.innerHTML=d.h_duty;if(h2)h2.innerHTML=d.h_set}
 ST();hints();
+setTimeout(function(){try{var nm=named(),tb=document.querySelector('.tab[data-tab="'+(nm?'duty':'set')+'"]');if(tb)tb.click();
+ var el=nm?(document.getElementById('addh')||{}).parentElement:document.getElementById('mycard');if(nm&&el&&!el.classList.contains('card'))el=document.getElementById('addh').closest('.card');
+ if(el){el.style.animationIterationCount=nm?'2':'3';el.classList.remove('mcflash');void el.offsetWidth;el.classList.add('mcflash');setTimeout(function(){el.classList.remove('mcflash');el.style.animationIterationCount=''},2600)}}catch(e){}},400);
 document.addEventListener('click',function(){setTimeout(hints,80)},true);
 document.addEventListener('input',function(){setTimeout(hints,80)},true);
 }catch(e){}})();
