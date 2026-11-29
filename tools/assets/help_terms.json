@@ -1,0 +1,194 @@
+{
+"en": {
+"forall": {
+"rates": "Payment for Employee per day",
+"tab_set": "Settings",
+"tab_duty": "Duty",
+"tab_adv": "Advance",
+"save_duty": "Save duty",
+"bill": "Make Employee's Bill",
+"gen_pdf": null,
+"dl_mybill": null,
+"cmp_title": "Check Employee Bill",
+"cmp_go": null
+},
+"mom": {
+"rates": "Payment for Employee per day",
+"tab_set": "Settings",
+"tab_duty": "Duty",
+"tab_adv": "Advance",
+"save_duty": "Save duty",
+"cmp_title": "Check all Manager's Bill",
+"cmp_go": "Check Bill",
+"cmp_dl": "Download corrected PDF"
+}
+},
+"hi": {
+"forall": {
+"rates": "कर्मचारी का प्रतिदिन भुगतान",
+"tab_set": "सेटिंग्स",
+"tab_duty": "ड्यूटी",
+"tab_adv": "एडवांस",
+"save_duty": "ड्यूटी सेव करें",
+"bill": "कर्मचारी का बिल बनाएं",
+"gen_pdf": null,
+"dl_mybill": null,
+"cmp_title": "कर्मचारी का बिल जांचें",
+"cmp_go": null
+},
+"mom": {
+"rates": "कर्मचारी का प्रतिदिन भुगतान",
+"tab_set": "सेटिंग्स",
+"tab_duty": "ड्यूटी",
+"tab_adv": "एडवांस",
+"save_duty": "ड्यूटी सेव करें",
+"cmp_title": "सभी मैनेजर का बिल जांचें",
+"cmp_go": "बिल जांचें",
+"cmp_dl": "सही किया हुआ PDF डाउनलोड करें"
+}
+},
+"mr": {
+"forall": {
+"rates": "कर्मचाऱ्याचे प्रतिदिन पेमेंट",
+"tab_set": "सेटिंग्ज",
+"tab_duty": "ड्युटी",
+"tab_adv": "उचल",
+"save_duty": "ड्युटी जतन करा",
+"bill": "कर्मचारीचे बिल तयार करा",
+"gen_pdf": null,
+"dl_mybill": null,
+"cmp_title": "कर्मचारीचे बिल तपासा",
+"cmp_go": null
+},
+"mom": {
+"rates": "कर्मचाऱ्याचे प्रतिदिन पेमेंट",
+"tab_set": "सेटिंग्ज",
+"tab_duty": "ड्युटी",
+"tab_adv": "उचल",
+"save_duty": "ड्युटी जतन करा",
+"cmp_title": "सर्व मॅनेजरचे बिल तपासा",
+"cmp_go": "बिल तपासा",
+"cmp_dl": "दुरुस्त केलेली PDF डाउनलोड करा"
+}
+},
+"gu": {
+"forall": {
+"rates": "કર્મચારીની પ્રતિ દિવસ ચુકવણી",
+"tab_set": "સેટિંગ્સ",
+"tab_duty": "ડ્યુટી",
+"tab_adv": "એડવાન્સ",
+"save_duty": "ડ્યુટી સાચવો",
+"bill": "કર્મચારીનું બિલ બનાવો",
+"gen_pdf": null,
+"dl_mybill": null,
+"cmp_title": "કર્મચારીનું બિલ તપાસો",
+"cmp_go": null
+},
+"mom": {
+"rates": "કર્મચારીની પ્રતિ દિવસ ચુકવણી",
+"tab_set": "સેટિંગ્સ",
+"tab_duty": "ડ્યુટી",
+"tab_adv": "એડવાન્સ",
+"save_duty": "ડ્યુટી સાચવો",
+"cmp_title": "બધા મેનેજરનું બિલ તપાસો",
+"cmp_go": "બિલ તપાસો",
+"cmp_dl": "સુધારેલી PDF ડાઉનલોડ કરો"
+}
+},
+"pa": {
+"forall": {
+"rates": "ਕਰਮਚਾਰੀ ਦਾ ਪ੍ਰਤੀ ਦਿਨ ਭੁਗਤਾਨ",
+"tab_set": "ਸੈਟਿੰਗਾਂ",
+"tab_duty": "ਡਿਊਟੀ",
+"tab_adv": "ਐਡਵਾਂਸ",
+"save_duty": "ਡਿਊਟੀ ਸੰਭਾਲੋ",
+"bill": "ਕਰਮਚਾਰੀ ਦਾ ਬਿੱਲ ਬਣਾਓ",
+"gen_pdf": null,
+"dl_mybill": null,
+"cmp_title": "ਕਰਮਚਾਰੀ ਦਾ ਬਿੱਲ ਚੈੱਕ ਕਰੋ",
+"cmp_go": null
+},
+"mom": {
+"rates": "ਕਰਮਚਾਰੀ ਦਾ ਪ੍ਰਤੀ ਦਿਨ ਭੁਗਤਾਨ",
+"tab_set": "ਸੈਟਿੰਗਾਂ",
+"tab_duty": "ਡਿਊਟੀ",
+"tab_adv": "ਐਡਵਾਂਸ",
+"save_duty": "ਡਿਊਟੀ ਸੰਭਾਲੋ",
+"cmp_title": "ਸਾਰੇ ਮੈਨੇਜਰਾਂ ਦਾ ਬਿੱਲ ਚੈੱਕ ਕਰੋ",
+"cmp_go": "ਬਿੱਲ ਚੈੱਕ ਕਰੋ",
+"cmp_dl": "ਸਹੀ ਕੀਤੀ PDF ਡਾਊਨਲੋਡ ਕਰੋ"
+}
+},
+"ta": {
+"forall": {
+"rates": "ஊழியருக்கு ஒரு நாள் கட்டணம்",
+"tab_set": "அமைப்புகள்",
+"tab_duty": "பணி",
+"tab_adv": "முன்பணம்",
+"save_duty": "பணியைச் சேமி",
+"bill": "ஊழியர் பில் உருவாக்கு",
+"gen_pdf": null,
+"dl_mybill": null,
+"cmp_title": "ஊழியர் பில் சரிபார்",
+"cmp_go": null
+},
+"mom": {
+"rates": "ஊழியருக்கு ஒரு நாள் கட்டணம்",
+"tab_set": "அமைப்புகள்",
+"tab_duty": "பணி",
+"tab_adv": "முன்பணம்",
+"save_duty": "பணியைச் சேமி",
+"cmp_title": "அனைத்து மேனேஜர் பில்லையும் சரிபார்",
+"cmp_go": "பில் சரிபார்",
+"cmp_dl": "திருத்திய PDF பதிவிறக்கு"
+}
+},
+"te": {
+"forall": {
+"rates": "ఉద్యోగికి రోజుకు చెల్లింపు",
+"tab_set": "సెట్టింగ్‌లు",
+"tab_duty": "డ్యూటీ",
+"tab_adv": "అడ్వాన్స్",
+"save_duty": "డ్యూటీ సేవ్ చేయండి",
+"bill": "ఉద్యోగి బిల్లు తయారు చేయండి",
+"gen_pdf": null,
+"dl_mybill": null,
+"cmp_title": "ఉద్యోగి బిల్లు తనిఖీ",
+"cmp_go": null
+},
+"mom": {
+"rates": "ఉద్యోగికి రోజుకు చెల్లింపు",
+"tab_set": "సెట్టింగ్‌లు",
+"tab_duty": "డ్యూటీ",
+"tab_adv": "అడ్వాన్స్",
+"save_duty": "డ్యూటీ సేవ్ చేయండి",
+"cmp_title": "అన్ని మేనేజర్ల బిల్లు తనిఖీ",
+"cmp_go": "బిల్లు తనిఖీ",
+"cmp_dl": "సరిచేసిన PDF డౌన్‌లోడ్"
+}
+},
+"kn": {
+"forall": {
+"rates": "ನೌಕರರಿಗೆ ದಿನಕ್ಕೆ ಪಾವತಿ",
+"tab_set": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+"tab_duty": "ಡ್ಯೂಟಿ",
+"tab_adv": "ಅಡ್ವಾನ್ಸ್",
+"save_duty": "ಡ್ಯೂಟಿ ಉಳಿಸಿ",
+"bill": "ಉದ್ಯೋಗಿಯ ಬಿಲ್ ಮಾಡಿ",
+"gen_pdf": null,
+"dl_mybill": null,
+"cmp_title": "ಉದ್ಯೋಗಿಯ ಬಿಲ್ ಪರಿಶೀಲಿಸಿ",
+"cmp_go": null
+},
+"mom": {
+"rates": "ನೌಕರರಿಗೆ ದಿನಕ್ಕೆ ಪಾವತಿ",
+"tab_set": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+"tab_duty": "ಡ್ಯೂಟಿ",
+"tab_adv": "ಅಡ್ವಾನ್ಸ್",
+"save_duty": "ಡ್ಯೂಟಿ ಉಳಿಸಿ",
+"cmp_title": "ಎಲ್ಲಾ ಮ್ಯಾನೇಜರ್ ಬಿಲ್ ಪರಿಶೀಲಿಸಿ",
+"cmp_go": "ಬಿಲ್ ಪರಿಶೀಲಿಸಿ",
+"cmp_dl": "ಸರಿಪಡಿಸಿದ PDF ಡೌನ್‌ಲೋಡ್"
+}
+}
+}

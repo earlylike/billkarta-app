@@ -86,6 +86,99 @@ for lg, vals in S.items():
     for k in K:
         for a, b in T[lg].items():
             D[lg][k] = D[lg][k].replace("{%s}" % a, b)
+
+TERMS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "help_terms.json"), encoding="utf-8"))
+K2 = ["t_dm","sub_dm","dm_row","d1","d2","d3","d4","open_dm","t_sm","sub_sm","sm_row","m1","m2","m3","m4","open_sm"]
+S2 = {
+ "en": ["How to use Duty Manager","For the duty of many people","For many people. Add employees, save duty, give advance and make bills.",
+  "In <b>{SET}</b> save your <b>name</b>, set <b>{RATES}</b> and add your <b>employees</b>.",
+  "In the <b>{DUTY}</b> tab pick the date, tap the names who worked and tap <b>{SD}</b>.",
+  "Paid money in advance? Add it in the <b>{ADV}</b> tab.",
+  "Open <b>{BILL}</b>, choose an employee to see the bill and share the PDF.","Open Duty Manager",
+  "How to use Senior Manager","Track the work of every manager","Check each manager’s bill and compare it with your own records.",
+  "In <b>{SET}</b> set <b>{RATES}</b> and add the employees.",
+  "Save the daily duty in the <b>{DUTY}</b> tab and any advance in the <b>{ADV}</b> tab, as in Duty Manager.",
+  "Open <b>{CHECK}</b>, choose the manager’s PDF from your phone and tap <b>{GO}</b>.",
+  "See which duties and advances match your records, then tap <b>{DL}</b>.","Open Senior Manager"],
+ "hi": ["Duty Manager कैसे इस्तेमाल करें","कई लोगों की ड्यूटी के लिए","कई लोगों के लिए। कर्मचारी जोड़ें, ड्यूटी सेव करें, एडवांस दें और बिल बनाएँ।",
+  "<b>{SET}</b> में अपना <b>नाम</b> सेव करें, <b>{RATES}</b> तय करें और अपने <b>कर्मचारी</b> जोड़ें।",
+  "<b>{DUTY}</b> टैब में तारीख चुनें, काम करने वालों के नाम दबाएँ और <b>{SD}</b> दबाएँ।",
+  "एडवांस दिया? <b>{ADV}</b> टैब में जोड़ें।",
+  "<b>{BILL}</b> में कर्मचारी चुनें, बिल देखें और PDF शेयर करें।","Duty Manager खोलें",
+  "Senior Manager कैसे इस्तेमाल करें","हर मैनेजर का काम ट्रैक करें","हर मैनेजर का बिल जांचें और अपने रिकॉर्ड से मिलाएँ।",
+  "<b>{SET}</b> में <b>{RATES}</b> तय करें और कर्मचारी जोड़ें।",
+  "<b>{DUTY}</b> टैब में रोज़ की ड्यूटी और <b>{ADV}</b> टैब में एडवांस सेव करें, जैसे Duty Manager में।",
+  "<b>{CHECK}</b> खोलें, फ़ोन से मैनेजर का PDF चुनें और <b>{GO}</b> दबाएँ।",
+  "देखें कि कौन सी ड्यूटी और एडवांस आपके रिकॉर्ड से मिलते हैं, फिर <b>{DL}</b> दबाएँ।","Senior Manager खोलें"],
+ "mr": ["Duty Manager कसे वापरावे","अनेक लोकांच्या ड्युटीसाठी","अनेक लोकांसाठी. कर्मचारी जोडा, ड्युटी जतन करा, उचल द्या आणि बिल बनवा.",
+  "<b>{SET}</b> मध्ये तुमचे <b>नाव</b> जतन करा, <b>{RATES}</b> ठरवा आणि <b>कर्मचारी</b> जोडा.",
+  "<b>{DUTY}</b> टॅबमध्ये तारीख निवडा, काम केलेल्यांची नावे दाबा आणि <b>{SD}</b> दाबा.",
+  "आगाऊ पैसे दिले? <b>{ADV}</b> टॅबमध्ये जोडा.",
+  "<b>{BILL}</b> मध्ये कर्मचारी निवडा, बिल पहा आणि PDF शेअर करा.","Duty Manager उघडा",
+  "Senior Manager कसे वापरावे","प्रत्येक मॅनेजरचे काम तपासा","प्रत्येक मॅनेजरचे बिल तपासा आणि तुमच्या नोंदींशी जुळवा.",
+  "<b>{SET}</b> मध्ये <b>{RATES}</b> ठरवा आणि कर्मचारी जोडा.",
+  "<b>{DUTY}</b> टॅबमध्ये रोजची ड्युटी आणि <b>{ADV}</b> टॅबमध्ये उचल जतन करा, जसे Duty Manager मध्ये.",
+  "<b>{CHECK}</b> उघडा, फोनमधून मॅनेजरचा PDF निवडा आणि <b>{GO}</b> दाबा.",
+  "कोणत्या ड्युटी आणि उचल तुमच्या नोंदींशी जुळतात ते पहा, मग <b>{DL}</b> दाबा.","Senior Manager उघडा"],
+ "gu": ["Duty Manager કેવી રીતે વાપરવું","ઘણા લોકોની ડ્યુટી માટે","ઘણા લોકો માટે. કર્મચારી ઉમેરો, ડ્યુટી સાચવો, એડવાન્સ આપો અને બિલ બનાવો.",
+  "<b>{SET}</b> માં તમારું <b>નામ</b> સાચવો, <b>{RATES}</b> નક્કી કરો અને <b>કર્મચારી</b> ઉમેરો.",
+  "<b>{DUTY}</b> ટેબમાં તારીખ પસંદ કરો, કામ કરનારાનાં નામ દબાવો અને <b>{SD}</b> દબાવો.",
+  "એડવાન્સ આપ્યું? <b>{ADV}</b> ટેબમાં ઉમેરો.",
+  "<b>{BILL}</b> માં કર્મચારી પસંદ કરો, બિલ જુઓ અને PDF શેર કરો.","Duty Manager ખોલો",
+  "Senior Manager કેવી રીતે વાપરવું","દરેક મેનેજરનું કામ તપાસો","દરેક મેનેજરનું બિલ તપાસો અને તમારા રેકોર્ડ સાથે મેળવો.",
+  "<b>{SET}</b> માં <b>{RATES}</b> નક્કી કરો અને કર્મચારી ઉમેરો.",
+  "<b>{DUTY}</b> ટેબમાં રોજની ડ્યુટી અને <b>{ADV}</b> ટેબમાં એડવાન્સ સાચવો, Duty Manager ની જેમ.",
+  "<b>{CHECK}</b> ખોલો, ફોનમાંથી મેનેજરનું PDF પસંદ કરો અને <b>{GO}</b> દબાવો.",
+  "કઈ ડ્યુટી અને એડવાન્સ તમારા રેકોર્ડ સાથે મેળ ખાય છે તે જુઓ, પછી <b>{DL}</b> દબાવો.","Senior Manager ખોલો"],
+ "pa": ["Duty Manager ਕਿਵੇਂ ਵਰਤੀਏ","ਕਈ ਲੋਕਾਂ ਦੀ ਡਿਊਟੀ ਲਈ","ਕਈ ਲੋਕਾਂ ਲਈ। ਕਰਮਚਾਰੀ ਜੋੜੋ, ਡਿਊਟੀ ਸੰਭਾਲੋ, ਐਡਵਾਂਸ ਦਿਓ ਅਤੇ ਬਿੱਲ ਬਣਾਓ।",
+  "<b>{SET}</b> ਵਿੱਚ ਆਪਣਾ <b>ਨਾਂ</b> ਸੰਭਾਲੋ, <b>{RATES}</b> ਤੈਅ ਕਰੋ ਅਤੇ <b>ਕਰਮਚਾਰੀ</b> ਜੋੜੋ।",
+  "<b>{DUTY}</b> ਟੈਬ ਵਿੱਚ ਤਾਰੀਖ ਚੁਣੋ, ਕੰਮ ਕਰਨ ਵਾਲਿਆਂ ਦੇ ਨਾਂ ਦਬਾਓ ਅਤੇ <b>{SD}</b> ਦਬਾਓ।",
+  "ਐਡਵਾਂਸ ਦਿੱਤਾ? <b>{ADV}</b> ਟੈਬ ਵਿੱਚ ਜੋੜੋ।",
+  "<b>{BILL}</b> ਵਿੱਚ ਕਰਮਚਾਰੀ ਚੁਣੋ, ਬਿੱਲ ਵੇਖੋ ਅਤੇ PDF ਸਾਂਝਾ ਕਰੋ।","Duty Manager ਖੋਲ੍ਹੋ",
+  "Senior Manager ਕਿਵੇਂ ਵਰਤੀਏ","ਹਰ ਮੈਨੇਜਰ ਦਾ ਕੰਮ ਪਰਖੋ","ਹਰ ਮੈਨੇਜਰ ਦਾ ਬਿੱਲ ਜਾਂਚੋ ਅਤੇ ਆਪਣੇ ਰਿਕਾਰਡ ਨਾਲ ਮਿਲਾਓ।",
+  "<b>{SET}</b> ਵਿੱਚ <b>{RATES}</b> ਤੈਅ ਕਰੋ ਅਤੇ ਕਰਮਚਾਰੀ ਜੋੜੋ।",
+  "<b>{DUTY}</b> ਟੈਬ ਵਿੱਚ ਰੋਜ਼ ਦੀ ਡਿਊਟੀ ਅਤੇ <b>{ADV}</b> ਟੈਬ ਵਿੱਚ ਐਡਵਾਂਸ ਸੰਭਾਲੋ, Duty Manager ਵਾਂਗ।",
+  "<b>{CHECK}</b> ਖੋਲ੍ਹੋ, ਫ਼ੋਨ ਤੋਂ ਮੈਨੇਜਰ ਦਾ PDF ਚੁਣੋ ਅਤੇ <b>{GO}</b> ਦਬਾਓ।",
+  "ਵੇਖੋ ਕਿਹੜੀਆਂ ਡਿਊਟੀਆਂ ਅਤੇ ਐਡਵਾਂਸ ਤੁਹਾਡੇ ਰਿਕਾਰਡ ਨਾਲ ਮਿਲਦੇ ਹਨ, ਫਿਰ <b>{DL}</b> ਦਬਾਓ।","Senior Manager ਖੋਲ੍ਹੋ"],
+ "ta": ["Duty Manager-ஐ எப்படி பயன்படுத்துவது","பலரின் பணிக்காக","பலருக்காக. ஊழியர்களைச் சேர்த்து, பணியைச் சேமித்து, முன்பணம் கொடுத்து, பில் உருவாக்குங்கள்.",
+  "<b>{SET}</b> இல் உங்கள் <b>பெயரைச்</b> சேமித்து, <b>{RATES}</b> அமைத்து, <b>ஊழியர்களைச்</b> சேர்க்கவும்.",
+  "<b>{DUTY}</b> தாவலில் தேதியைத் தேர்ந்தெடுத்து, வேலை செய்தவர்களின் பெயரை அழுத்தி <b>{SD}</b> அழுத்தவும்.",
+  "முன்பணம் கொடுத்தீர்களா? <b>{ADV}</b> தாவலில் சேர்க்கவும்.",
+  "<b>{BILL}</b> இல் ஊழியரைத் தேர்ந்தெடுத்து, பில் பார்த்து PDF பகிரவும்.","Duty Manager திற",
+  "Senior Manager-ஐ எப்படி பயன்படுத்துவது","ஒவ்வொரு மேலாளரின் வேலையைச் சரிபார்க்கவும்","ஒவ்வொரு மேலாளரின் பில்லையும் சரிபார்த்து உங்கள் பதிவுகளுடன் ஒப்பிடுங்கள்.",
+  "<b>{SET}</b> இல் <b>{RATES}</b> அமைத்து ஊழியர்களைச் சேர்க்கவும்.",
+  "<b>{DUTY}</b> தாவலில் தினசரி பணியையும் <b>{ADV}</b> தாவலில் முன்பணத்தையும் சேமிக்கவும், Duty Manager போலவே.",
+  "<b>{CHECK}</b> திறந்து, போனிலிருந்து மேலாளரின் PDF-ஐத் தேர்ந்தெடுத்து <b>{GO}</b> அழுத்தவும்.",
+  "எந்த பணிகளும் முன்பணமும் உங்கள் பதிவுகளுடன் பொருந்துகின்றன என்று பாருங்கள், பிறகு <b>{DL}</b> அழுத்தவும்.","Senior Manager திற"],
+ "te": ["Duty Manager ఎలా వాడాలి","చాలా మంది డ్యూటీ కోసం","చాలా మంది కోసం. ఉద్యోగులను జోడించి, డ్యూటీ సేవ్ చేసి, అడ్వాన్స్ ఇచ్చి, బిల్లు తయారు చేయండి.",
+  "<b>{SET}</b> లో మీ <b>పేరు</b> సేవ్ చేసి, <b>{RATES}</b> సెట్ చేసి, <b>ఉద్యోగులను</b> జోడించండి.",
+  "<b>{DUTY}</b> ట్యాబ్‌లో తేదీ ఎంచుకుని, పని చేసిన వారి పేర్లు నొక్కి <b>{SD}</b> నొక్కండి.",
+  "అడ్వాన్స్ ఇచ్చారా? <b>{ADV}</b> ట్యాబ్‌లో జోడించండి.",
+  "<b>{BILL}</b> లో ఉద్యోగిని ఎంచుకుని, బిల్లు చూసి PDF షేర్ చేయండి.","Duty Manager తెరవండి",
+  "Senior Manager ఎలా వాడాలి","ప్రతి మేనేజర్ పనిని తనిఖీ చేయండి","ప్రతి మేనేజర్ బిల్లును తనిఖీ చేసి మీ రికార్డులతో పోల్చండి.",
+  "<b>{SET}</b> లో <b>{RATES}</b> సెట్ చేసి ఉద్యోగులను జోడించండి.",
+  "<b>{DUTY}</b> ట్యాబ్‌లో రోజువారీ డ్యూటీని, <b>{ADV}</b> ట్యాబ్‌లో అడ్వాన్స్‌ను సేవ్ చేయండి, Duty Manager లాగే.",
+  "<b>{CHECK}</b> తెరిచి, ఫోన్ నుండి మేనేజర్ PDF ఎంచుకుని <b>{GO}</b> నొక్కండి.",
+  "ఏ డ్యూటీలు, అడ్వాన్స్‌లు మీ రికార్డులతో సరిపోతున్నాయో చూడండి, తర్వాత <b>{DL}</b> నొక్కండి.","Senior Manager తెరవండి"],
+ "kn": ["Duty Manager ಹೇಗೆ ಬಳಸುವುದು","ಹಲವರ ಡ್ಯೂಟಿಗಾಗಿ","ಹಲವರಿಗಾಗಿ. ಉದ್ಯೋಗಿಗಳನ್ನು ಸೇರಿಸಿ, ಡ್ಯೂಟಿ ಉಳಿಸಿ, ಮುಂಗಡ ನೀಡಿ, ಬಿಲ್ ಮಾಡಿ.",
+  "<b>{SET}</b> ನಲ್ಲಿ ನಿಮ್ಮ <b>ಹೆಸರು</b> ಉಳಿಸಿ, <b>{RATES}</b> ಹೊಂದಿಸಿ ಮತ್ತು <b>ಉದ್ಯೋಗಿಗಳನ್ನು</b> ಸೇರಿಸಿ.",
+  "<b>{DUTY}</b> ಟ್ಯಾಬ್‌ನಲ್ಲಿ ದಿನಾಂಕ ಆಯ್ಕೆ ಮಾಡಿ, ಕೆಲಸ ಮಾಡಿದವರ ಹೆಸರು ಒತ್ತಿ <b>{SD}</b> ಒತ್ತಿ.",
+  "ಮುಂಗಡ ನೀಡಿದ್ದೀರಾ? <b>{ADV}</b> ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಸೇರಿಸಿ.",
+  "<b>{BILL}</b> ನಲ್ಲಿ ಉದ್ಯೋಗಿಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ, ಬಿಲ್ ನೋಡಿ ಮತ್ತು PDF ಹಂಚಿಕೊಳ್ಳಿ.","Duty Manager ತೆರೆಯಿರಿ",
+  "Senior Manager ಹೇಗೆ ಬಳಸುವುದು","ಪ್ರತಿ ಮ್ಯಾನೇಜರ್ ಕೆಲಸವನ್ನು ಪರಿಶೀಲಿಸಿ","ಪ್ರತಿ ಮ್ಯಾನೇಜರ್ ಬಿಲ್ ಪರಿಶೀಲಿಸಿ, ನಿಮ್ಮ ದಾಖಲೆಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ.",
+  "<b>{SET}</b> ನಲ್ಲಿ <b>{RATES}</b> ಹೊಂದಿಸಿ ಮತ್ತು ಉದ್ಯೋಗಿಗಳನ್ನು ಸೇರಿಸಿ.",
+  "<b>{DUTY}</b> ಟ್ಯಾಬ್‌ನಲ್ಲಿ ದಿನದ ಡ್ಯೂಟಿ ಮತ್ತು <b>{ADV}</b> ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಮುಂಗಡ ಉಳಿಸಿ, Duty Manager ನಂತೆ.",
+  "<b>{CHECK}</b> ತೆರೆಯಿರಿ, ಫೋನ್‌ನಿಂದ ಮ್ಯಾನೇಜರ್ PDF ಆಯ್ಕೆ ಮಾಡಿ <b>{GO}</b> ಒತ್ತಿ.",
+  "ಯಾವ ಡ್ಯೂಟಿ ಮತ್ತು ಮುಂಗಡಗಳು ನಿಮ್ಮ ದಾಖಲೆಗಳೊಂದಿಗೆ ಹೊಂದುತ್ತವೆ ಎಂದು ನೋಡಿ, ನಂತರ <b>{DL}</b> ಒತ್ತಿ.","Senior Manager ತೆರೆಯಿರಿ"],
+}
+for lg, vals in S2.items():
+    assert len(vals) == len(K2), lg
+    tm = dict(T[lg])
+    tm.update(RATES=TERMS[lg]["forall"]["rates"], BILL=TERMS[lg]["forall"]["bill"], CHECK=TERMS[lg]["mom"]["cmp_title"], GO=TERMS[lg]["mom"]["cmp_go"], DL=TERMS[lg]["mom"]["cmp_dl"])
+    for k, v in zip(K2, vals):
+        for a, b in tm.items():
+            v = v.replace("{%s}" % a, b)
+        D[lg][k] = v
 DJ = json.dumps(D, ensure_ascii=False).replace("</", "<\\/")
 
 COMMON = r"""
@@ -93,12 +186,15 @@ var D=%s;
 function L(){var l='en';try{l=localStorage.getItem('dutylog.lang')||'en'}catch(e){}return D[l]||D.en}
 function ST(){if(document.getElementById('bkhs'))return;var s=document.createElement('style');s.id='bkhs';s.textContent='.bkhq{position:absolute;z-index:30;width:32px;height:32px;border-radius:50%%;border:1px solid rgba(244,213,141,.8);background:rgba(20,17,10,.78);color:#f4d58d;font:700 16px Poppins,system-ui,sans-serif;padding:0;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}.bkhq::after{content:"";position:absolute;inset:-8px}.bkhov{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.72);display:grid;place-items:center;font-family:Poppins,system-ui,sans-serif;padding:14px}.bkhc{width:100%%;max-width:340px;max-height:92vh;overflow:auto;background:#fff8e6;border-radius:26px;padding:20px 18px 18px;color:#1b1608;box-shadow:0 20px 60px rgba(0,0,0,.5)}.bkhbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;min-height:30px}.bkhb{font-weight:600;font-size:14px;color:#8a6a20;background:none;border:0;padding:6px 2px;font-family:inherit}.bkhx{width:30px;height:30px;border-radius:50%%;background:#efe3c4;border:0;font-weight:700;font-size:14px;color:#1b1608}.bkhh{text-align:center;margin-bottom:12px}.bkhh .e{font-size:42px}.bkhh h3{margin:4px 0 2px;font-size:20px;font-weight:700}.bkhh p{margin:0;font-size:12.5px;color:#6a5a38}.bkhs{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.bkhn{width:30px;height:30px;border-radius:50%%;background:linear-gradient(135deg,#f4d58d,#d4a03c);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}.bkht{font-size:14px;line-height:1.5;color:#3d321a;padding-top:3px}.bkhr{display:flex;gap:12px;align-items:flex-start;width:100%%;text-align:left;padding:11px 12px;border-radius:16px;background:#fff;margin-bottom:9px;border:1px solid #eadcb5;font-family:inherit;cursor:pointer}.bkhr .i{font-size:26px;width:40px;height:40px;border-radius:12px;background:#f6ead0;display:grid;place-items:center;flex:none}.bkhr b{display:block;font-size:14.5px;color:#1b1608}.bkhr span{display:block;font-size:12.5px;line-height:1.45;color:#5a4d30;margin-top:2px}.bkhg{display:block;width:100%%;margin-top:12px;padding:13px;border-radius:14px;border:0;background:linear-gradient(135deg,#f4d58d,#d4a03c);font:700 14px Poppins,system-ui,sans-serif;color:#1b1608;text-align:center}.bkhint{margin:10px 0 14px;padding:12px 14px;border-radius:16px;background:#fff3cf;border:1.5px dashed #d4962a;color:#4a3300;font:500 13px/1.5 Poppins,system-ui,sans-serif}';document.head.appendChild(s)}
 function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
-function personalCard(ov,onBack,onOpen){var d=L(),c=ov.querySelector('.bkhc');c.innerHTML='';var bar=E('div','bkhbar');
- var left=E('div');if(onBack){var b=E('button','bkhb',d.back);b.type='button';b.onclick=onBack;left.appendChild(b)}bar.appendChild(left);
+var SECS=[{k:'p',e:'👤',n:'Personal',t:'t_pers',sub:'sub',row:'row',st:['s1','s2','s3','s4'],open:'open',url:'../Work/index.html'},
+ {k:'d',e:'👥',n:'Duty Manager',t:'t_dm',sub:'sub_dm',row:'dm_row',st:['d1','d2','d3','d4'],open:'open_dm',url:'../forall/index.html'},
+ {k:'s',e:'👷',n:'Senior Manager',t:'t_sm',sub:'sub_sm',row:'sm_row',st:['m1','m2','m3','m4'],open:'open_sm',url:'../mom/index.html'}];
+function guide(ov,sc,onBack){var d=L(),c=ov.querySelector('.bkhc');c.innerHTML='';var bar=E('div','bkhbar');
+ var left=E('div');var b=E('button','bkhb',d.back);b.type='button';b.onclick=onBack;left.appendChild(b);bar.appendChild(left);
  var x=E('button','bkhx','✕');x.type='button';x.setAttribute('aria-label','Close');x.onclick=function(){close(ov)};bar.appendChild(x);c.appendChild(bar);
- c.appendChild(E('div','bkhh','<div class="e">👤</div><h3>'+d.t_pers+'</h3><p>'+d.sub+'</p>'));
- ['s1','s2','s3','s4'].forEach(function(k,i){c.appendChild(E('div','bkhs','<div class="bkhn">'+(i+1)+'</div><div class="bkht">'+d[k]+'</div>'))});
- var g=E('button','bkhg',onOpen?d.open:d.got);g.type='button';g.onclick=function(){close(ov);if(onOpen)onOpen()};c.appendChild(g)}
+ c.appendChild(E('div','bkhh','<div class="e">'+sc.e+'</div><h3>'+d[sc.t]+'</h3><p>'+d[sc.sub]+'</p>'));
+ sc.st.forEach(function(k,i){c.appendChild(E('div','bkhs','<div class="bkhn">'+(i+1)+'</div><div class="bkht">'+d[k]+'</div>'))});
+ var g=E('button','bkhg',d[sc.open]);g.type='button';g.onclick=function(){close(ov);location.href=sc.url};c.appendChild(g)}
 function close(ov){if(ov&&ov.parentNode)ov.parentNode.removeChild(ov);if(ov&&ov._cb)ov._cb()}
 function mk(cb){ST();var ov=E('div','bkhov');ov.appendChild(E('div','bkhc'));ov._cb=cb;ov.addEventListener('click',function(e){if(e.target===ov)close(ov)});document.body.appendChild(ov);return ov}
 """
@@ -106,10 +202,9 @@ function mk(cb){ST();var ov=E('div','bkhov');ov.appendChild(E('div','bkhc'));ov.
 FRONT = r"""<script>/* BK-HELP */
 (function(){try{
 """ + COMMON + r"""
-function openPersonal(){location.href='../Work/index.html'}
 function howto(cb){var ov=mk(cb);function list(){var d=L(),c=ov.querySelector('.bkhc');c.innerHTML='';var bar=E('div','bkhbar','<div style="font-weight:700;font-size:19px">'+d.t_how+'</div>');
  var x=E('button','bkhx','✕');x.type='button';x.onclick=function(){close(ov)};bar.appendChild(x);c.appendChild(bar);
- var r=E('button','bkhr','<div class="i">👤</div><div><b>Personal</b><span>'+d.row+'</span></div>');r.type='button';r.onclick=function(){personalCard(ov,list,openPersonal)};c.appendChild(r);
+ SECS.forEach(function(sc){var r=E('button','bkhr','<div class="i">'+sc.e+'</div><div><b>'+sc.n+'</b><span>'+d[sc.row]+'</span></div>');r.type='button';r.onclick=function(){guide(ov,sc,list)};c.appendChild(r)});
  var g=E('button','bkhg',d.got);g.type='button';g.onclick=function(){close(ov)};c.appendChild(g)}
  list()}
 var b=E('button','bkhq','?');b.type='button';b.setAttribute('aria-label','Help');b.style.cssText='position:fixed;top:12px;left:12px;z-index:20';b.onclick=function(){howto()};document.body.appendChild(b);ST();
@@ -140,4 +235,3 @@ def patch(path, block, anchor):
     print("help: patched", path)
 
 patch(os.path.join(OUT, "frontpage", "index.html"), FRONT, "</body>")
-patch(os.path.join(OUT, "Work", "index.html"), WORK, "</body>")
