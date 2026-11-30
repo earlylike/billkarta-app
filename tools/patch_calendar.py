@@ -100,15 +100,17 @@ JS = r'''
   function isoOf(y, m, d){ return y + '-' + pad2(m + 1) + '-' + pad2(d); }
   function rs(n){ return (n < 0 ? '-' : '') + 'Rs. ' + Math.abs(n).toLocaleString('en-IN'); }
   function calLimits(){
-    var now = new Date(), maxY = now.getFullYear(), maxM = now.getMonth(), minY = maxY, minM = maxM, first = null;
+    var now = new Date(), cur = now.getFullYear() * 12 + now.getMonth(), first = null;
     entries.forEach(function(e){ if (!first || e.date < first) first = e.date; });
-    if (first) { minY = +first.slice(0, 4); minM = +first.slice(5, 7) - 1; }
-    return {maxY: maxY, maxM: maxM, minY: minY, minM: minM, first: first};
+    var lo = cur - 24, hi = cur + 12;
+    if (first) lo = Math.min(lo, (+first.slice(0, 4)) * 12 + (+first.slice(5, 7)) - 1);
+    return {minY: Math.floor(lo / 12), minM: lo % 12, maxY: Math.floor(hi / 12), maxM: hi % 12, first: first, curY: now.getFullYear(), curM: now.getMonth()};
   }
   function renderCal(){
     var card = document.getElementById('calcard'); if (!card) return;
     var L = calLimits(), loc = (CAL_LOC[lang] || 'en-IN') + '-u-nu-latn';
-    if (calY === null || calY * 12 + calM > L.maxY * 12 + L.maxM) { calY = L.maxY; calM = L.maxM; }
+    if (calY === null) { calY = L.curY; calM = L.curM; }
+    if (calY * 12 + calM > L.maxY * 12 + L.maxM) { calY = L.maxY; calM = L.maxM; }
     if (calY * 12 + calM < L.minY * 12 + L.minM) { calY = L.minY; calM = L.minM; }
     document.getElementById('cal-title').textContent = new Date(calY, calM, 1).toLocaleDateString(loc, {month: 'long', year: 'numeric'});
     document.getElementById('cal-prev').disabled = calY * 12 + calM <= L.minY * 12 + L.minM;
