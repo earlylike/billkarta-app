@@ -337,16 +337,27 @@ class MainActivity : AppCompatActivity() {
                 runOnUiThread { notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS) }
                 return "perm"
             }
-            return "ok"
+            return if (Reminder.notificationsEnabled(this@MainActivity)) "ok" else "blocked"
         }
 
         @JavascriptInterface
-        fun reminderStatus(): String =
-            if (!Reminder.isOn(this@MainActivity)) "off" else if (notifAllowed()) "ok" else "perm"
+        fun reminderStatus(): String = when {
+            !notifAllowed() -> "perm"
+            !Reminder.notificationsEnabled(this@MainActivity) -> "blocked"
+            else -> "ok"
+        }
 
-        /** The page tells the app which date already has a duty saved, so that day's reminder is skipped. */
+        /** Shows the reminder notification immediately so the person can check it works. */
         @JavascriptInterface
-        fun reminderDone(date: String) { Reminder.markDone(this@MainActivity, date) }
+        fun testReminder(title: String, body: String): String {
+            if (!notifAllowed()) {
+                runOnUiThread { notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS) }
+                return "perm"
+            }
+            if (!Reminder.notificationsEnabled(this@MainActivity)) return "blocked"
+            Reminder.test(this@MainActivity, title, body)
+            return "ok"
+        }
 
         @JavascriptInterface
         fun saveFile(base64: String, fileName: String, mimeType: String) {

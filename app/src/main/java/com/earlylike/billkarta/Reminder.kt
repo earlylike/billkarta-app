@@ -25,7 +25,14 @@ object Reminder {
         if (on) schedule(c) else cancel(c)
     }
 
-    fun markDone(c: Context, date: String) { prefs(c).edit().putString("done", date).apply() }
+    fun notificationsEnabled(c: Context) =
+        (c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).areNotificationsEnabled()
+
+    /** Shows the reminder right now (used by the Test button). */
+    fun test(c: Context, title: String, body: String) {
+        prefs(c).edit().putString("title", title).putString("body", body).apply()
+        show(c)
+    }
 
     fun isOn(c: Context) = prefs(c).getBoolean("on", false)
 
@@ -53,9 +60,6 @@ object Reminder {
 
     fun show(c: Context) {
         val p = prefs(c)
-        val d = Calendar.getInstance()
-        val today = "%04d-%02d-%02d".format(d.get(Calendar.YEAR), d.get(Calendar.MONTH) + 1, d.get(Calendar.DAY_OF_MONTH))
-        if (p.getString("done", "") == today) return // today's duty is already saved
         val nm = c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL, "Duty reminder", NotificationManager.IMPORTANCE_DEFAULT)
