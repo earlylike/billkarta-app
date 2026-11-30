@@ -61,6 +61,14 @@ class MainActivity : AppCompatActivity() {
             if (result.resultCode != RESULT_OK) showUpdateDialog()
         }
 
+    private val notifPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* the alarm is already saved; it just shows once allowed */ }
+
+    private fun notifAllowed() =
+        android.os.Build.VERSION.SDK_INT < 33 ||
+            ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) ==
+            android.content.pm.PackageManager.PERMISSION_GRANTED
+
     private val fileChooser =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             val uris: Array<Uri>? =
@@ -319,6 +327,26 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+
+        /** Daily reminder. Returns "ok", "off" or "perm" (notifications are not allowed yet; the permission box is shown). */
+        @JavascriptInterface
+        fun setReminder(on: Boolean, hour: Int, minute: Int, title: String, body: String): String {
+            Reminder.configure(this@MainActivity, on, hour, minute, title, body)
+            if (!on) return "off"
+            if (!notifAllowed()) {
+                runOnUiThread { notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS) }
+                return "perm"
+            }
+            return "ok"
+        }
+
+        @JavascriptInterface
+        fun reminderStatus(): String =
+            if (!Reminder.isOn(this@MainActivity)) "off" else if (notifAllowed()) "ok" else "perm"
+
+        /** The page tells the app which date already has a duty saved, so that day's reminder is skipped. */
+        @JavascriptInterface
+        fun reminderDone(date: String) { Reminder.markDone(this@MainActivity, date) }
 
         @JavascriptInterface
         fun saveFile(base64: String, fileName: String, mimeType: String) {
