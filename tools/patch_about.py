@@ -4,7 +4,7 @@ Usage: patch_about.py <assets/www folder>   (idempotent; run by sync-pages.sh, a
 import json, os, re, sys
 
 root = sys.argv[1]
-POLICY_URL = "https://earlylike.github.io/billkarta-app/privacy.html"
+POLICY_URL = "https://earlylike.github.io/billkartaprivacyandpolicy/"
 EMAIL = "gurulinggaidhankar@gmail.com"
 
 T = {  # title, text, privacy button, contact button

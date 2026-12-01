@@ -19,8 +19,8 @@ android {
         applicationId = "com.earlylike.billkarta"
         minSdk = 29
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.6"
+        versionCode = 8
+        versionName = "1.7"
     }
 
     signingConfigs {
@@ -39,8 +39,10 @@ android {
             // Test build installs NEXT TO the Play Store app (different package + name, separate data)
             applicationIdSuffix = ".test"
             versionNameSuffix = "-test"
+            resValue("string", "shortcut_pkg", "com.earlylike.billkarta.test")
         }
         release {
+            resValue("string", "shortcut_pkg", "com.earlylike.billkarta")
             isMinifyEnabled = false
             if (keystoreProps.containsKey("storeFile")) {
                 signingConfig = signingConfigs.getByName("release")

@@ -2,4 +2,5 @@
     <string name="update_title">புதுப்பிப்பு தேவை</string>
     <string name="update_msg">BillKarta-வின் புதிய பதிப்பு உள்ளது. தொடர புதுப்பிக்கவும்.</string>
     <string name="update_btn">இப்போதே புதுப்பி</string>
+    <string name="shortcut_add_duty">பணியைச் சேர்</string>
 </resources>

@@ -61,6 +61,14 @@ class MainActivity : AppCompatActivity() {
             if (result.resultCode != RESULT_OK) showUpdateDialog()
         }
 
+    private val notifPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* the alarm is already saved; it just shows once allowed */ }
+
+    private fun notifAllowed() =
+        android.os.Build.VERSION.SDK_INT < 33 ||
+            ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) ==
+            android.content.pm.PackageManager.PERMISSION_GRANTED
+
     private val fileChooser =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             val uris: Array<Uri>? =
@@ -190,11 +198,34 @@ class MainActivity : AppCompatActivity() {
             appUpdateManager = null
         }
 
+        publishAddDutyShortcut()
+
         if (savedInstanceState == null) {
-            webView.loadUrl(HOME_URL)
+            webView.loadUrl(if (intent?.action == ACTION_ADD_DUTY) ADD_DUTY_URL else HOME_URL)
         } else {
             webView.restoreState(savedInstanceState)
         }
+    }
+
+    /** Long-press menu on the app icon: "Add duty". Built at runtime so it always uses this build's own package. */
+    private fun publishAddDutyShortcut() {
+        try {
+            val label = getString(R.string.shortcut_add_duty)
+            val sc = androidx.core.content.pm.ShortcutInfoCompat.Builder(this, "add_duty")
+                .setShortLabel(label)
+                .setLongLabel(label)
+                .setIcon(androidx.core.graphics.drawable.IconCompat.createWithResource(this, R.mipmap.ic_launcher))
+                .setIntent(Intent(this, MainActivity::class.java).setAction(ACTION_ADD_DUTY))
+                .build()
+            androidx.core.content.pm.ShortcutManagerCompat.setDynamicShortcuts(this, listOf(sc))
+        } catch (e: Exception) { /* shortcut is optional */ }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        // "Add duty" shortcut: open the Personal page straight away
+        if (intent.action == ACTION_ADD_DUTY) webView.loadUrl(ADD_DUTY_URL)
     }
 
     override fun onResume() {
@@ -320,6 +351,25 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        /** Daily reminder. Returns "ok", "off" or "perm" (notifications are not allowed yet; the permission box is shown). */
+        @JavascriptInterface
+        fun setReminder(on: Boolean, hour: Int, minute: Int, title: String, body: String): String {
+            Reminder.configure(this@MainActivity, on, hour, minute, title, body)
+            if (!on) return "off"
+            if (!notifAllowed()) {
+                runOnUiThread { notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS) }
+                return "perm"
+            }
+            return if (Reminder.notificationsEnabled(this@MainActivity)) "ok" else "blocked"
+        }
+
+        @JavascriptInterface
+        fun reminderStatus(): String = when {
+            !notifAllowed() -> "perm"
+            !Reminder.notificationsEnabled(this@MainActivity) -> "blocked"
+            else -> "ok"
+        }
+
         @JavascriptInterface
         fun saveFile(base64: String, fileName: String, mimeType: String) {
             try {
@@ -369,6 +419,9 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val MIN_SPLASH_MS = 1000L
+        private const val ACTION_ADD_DUTY = "com.earlylike.billkarta.ADD_DUTY"
+        private const val ADD_DUTY_URL =
+            "https://appassets.androidplatform.net/assets/www/Work/index.html"
         private const val HOME_URL =
             "https://appassets.androidplatform.net/assets/www/frontpage/index.html"
     }
