@@ -198,11 +198,27 @@ class MainActivity : AppCompatActivity() {
             appUpdateManager = null
         }
 
+        publishAddDutyShortcut()
+
         if (savedInstanceState == null) {
             webView.loadUrl(if (intent?.action == ACTION_ADD_DUTY) ADD_DUTY_URL else HOME_URL)
         } else {
             webView.restoreState(savedInstanceState)
         }
+    }
+
+    /** Long-press menu on the app icon: "Add duty". Built at runtime so it always uses this build's own package. */
+    private fun publishAddDutyShortcut() {
+        try {
+            val label = getString(R.string.shortcut_add_duty)
+            val sc = androidx.core.content.pm.ShortcutInfoCompat.Builder(this, "add_duty")
+                .setShortLabel(label)
+                .setLongLabel(label)
+                .setIcon(androidx.core.graphics.drawable.IconCompat.createWithResource(this, R.mipmap.ic_launcher))
+                .setIntent(Intent(this, MainActivity::class.java).setAction(ACTION_ADD_DUTY))
+                .build()
+            androidx.core.content.pm.ShortcutManagerCompat.setDynamicShortcuts(this, listOf(sc))
+        } catch (e: Exception) { /* shortcut is optional */ }
     }
 
     override fun onNewIntent(intent: Intent) {
