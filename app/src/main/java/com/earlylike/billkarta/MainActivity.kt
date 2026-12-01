@@ -199,10 +199,17 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (savedInstanceState == null) {
-            webView.loadUrl(HOME_URL)
+            webView.loadUrl(if (intent?.action == ACTION_ADD_DUTY) ADD_DUTY_URL else HOME_URL)
         } else {
             webView.restoreState(savedInstanceState)
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        // "Add duty" shortcut: open the Personal page straight away
+        if (intent.action == ACTION_ADD_DUTY) webView.loadUrl(ADD_DUTY_URL)
     }
 
     override fun onResume() {
@@ -347,18 +354,6 @@ class MainActivity : AppCompatActivity() {
             else -> "ok"
         }
 
-        /** Shows the reminder notification immediately so the person can check it works. */
-        @JavascriptInterface
-        fun testReminder(title: String, body: String): String {
-            if (!notifAllowed()) {
-                runOnUiThread { notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS) }
-                return "perm"
-            }
-            if (!Reminder.notificationsEnabled(this@MainActivity)) return "blocked"
-            Reminder.test(this@MainActivity, title, body)
-            return "ok"
-        }
-
         @JavascriptInterface
         fun saveFile(base64: String, fileName: String, mimeType: String) {
             try {
@@ -408,6 +403,9 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val MIN_SPLASH_MS = 1000L
+        private const val ACTION_ADD_DUTY = "com.earlylike.billkarta.ADD_DUTY"
+        private const val ADD_DUTY_URL =
+            "https://appassets.androidplatform.net/assets/www/Work/index.html"
         private const val HOME_URL =
             "https://appassets.androidplatform.net/assets/www/frontpage/index.html"
     }

@@ -28,12 +28,6 @@ object Reminder {
     fun notificationsEnabled(c: Context) =
         (c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).areNotificationsEnabled()
 
-    /** Shows the reminder right now (used by the Test button). */
-    fun test(c: Context, title: String, body: String) {
-        prefs(c).edit().putString("title", title).putString("body", body).apply()
-        show(c)
-    }
-
     fun isOn(c: Context) = prefs(c).getBoolean("on", false)
 
     private fun pending(c: Context): PendingIntent =
