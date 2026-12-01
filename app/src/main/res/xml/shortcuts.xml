@@ -8,7 +8,7 @@
         android:shortcutLongLabel="@string/shortcut_add_duty">
         <intent
             android:action="com.earlylike.billkarta.ADD_DUTY"
-            android:targetPackage="${applicationId}"
+            android:targetPackage="@string/shortcut_pkg"
             android:targetClass="com.earlylike.billkarta.MainActivity" />
     </shortcut>
 </shortcuts>
