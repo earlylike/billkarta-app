@@ -18,7 +18,6 @@ LG = ["mr", "hi", "gu", "pa", "ta", "te", "kn"]
 TR = {
  "Daily Reminder": ["रोजची आठवण", "रोज़ की याद", "રોજનું રિમાઇન્ડર", "ਰੋਜ਼ਾਨਾ ਯਾਦ-ਪੱਤਰ", "தினசரி நினைவூட்டல்", "రోజువారీ రిమైండర్", "ದೈನಂದಿನ ರಿಮೈಂಡರ್"],
  "Remind me to save my duty every day": ["रोज माझी ड्युटी जतन करायची आठवण करा", "रोज़ मुझे ड्यूटी सेव करने की याद दिलाएँ", "રોજ મને ડ્યુટી સાચવવાનું યાદ અપાવો", "ਰੋਜ਼ ਮੈਨੂੰ ਡਿਊਟੀ ਸੰਭਾਲਣ ਦੀ ਯਾਦ ਦਿਵਾਓ", "தினமும் என் பணியைச் சேமிக்க நினைவூட்டு", "ప్రతిరోజూ నా డ్యూటీ సేవ్ చేయమని గుర్తు చేయండి", "ಪ್ರತಿದಿನ ನನ್ನ ಡ್ಯೂಟಿ ಉಳಿಸಲು ನೆನಪಿಸಿ"],
- "Send test reminder now": ["आत्ताच चाचणी आठवण पाठवा", "अभी टेस्ट रिमाइंडर भेजें", "હમણાં ટેસ્ટ રિમાઇન્ડર મોકલો", "ਹੁਣੇ ਟੈਸਟ ਯਾਦ-ਪੱਤਰ ਭੇਜੋ", "இப்போதே சோதனை நினைவூட்டலை அனுப்பு", "ఇప్పుడే టెస్ట్ రిమైండర్ పంపండి", "ಈಗಲೇ ಪರೀಕ್ಷಾ ರಿಮೈಂಡರ್ ಕಳುಹಿಸಿ"],
  "Notifications are blocked for BillKarta. Turn them on in phone Settings > Apps > BillKarta > Notifications.": ["BillKarta च्या सूचना बंद आहेत. फोन सेटिंग्ज > अॅप्स > BillKarta > सूचना मध्ये चालू करा.", "BillKarta की सूचनाएँ बंद हैं। फ़ोन सेटिंग्स > ऐप्स > BillKarta > सूचनाएँ में चालू करें।", "BillKarta ની સૂચનાઓ બંધ છે. ફોન સેટિંગ્સ > એપ્સ > BillKarta > સૂચનાઓ માં ચાલુ કરો.", "BillKarta ਦੀਆਂ ਸੂਚਨਾਵਾਂ ਬੰਦ ਹਨ। ਫ਼ੋਨ ਸੈਟਿੰਗਾਂ > ਐਪਾਂ > BillKarta > ਸੂਚਨਾਵਾਂ ਵਿੱਚ ਚਾਲੂ ਕਰੋ।", "BillKarta அறிவிப்புகள் முடக்கப்பட்டுள்ளன. போன் அமைப்புகள் > பயன்பாடுகள் > BillKarta > அறிவிப்புகளில் இயக்கவும்.", "BillKarta నోటిఫికేషన్లు ఆఫ్‌లో ఉన్నాయి. ఫోన్ సెట్టింగ్‌లు > యాప్‌లు > BillKarta > నోటిఫికేషన్లలో ఆన్ చేయండి.", "BillKarta ಅಧಿಸೂಚನೆಗಳು ಆಫ್ ಆಗಿವೆ. ಫೋನ್ ಸೆಟ್ಟಿಂಗ್ಸ್ > ಆ್ಯಪ್ಸ್ > BillKarta > ಅಧಿಸೂಚನೆಗಳಲ್ಲಿ ಆನ್ ಮಾಡಿ."],
  "Reminder time": ["आठवणीची वेळ", "याद का समय", "રિમાઇન્ડરનો સમય", "ਯਾਦ-ਪੱਤਰ ਦਾ ਸਮਾਂ", "நினைவூட்டல் நேரம்", "రిమైండర్ సమయం", "ರಿಮೈಂಡರ್ ಸಮಯ"],
  "Reminder is on. You will get a notification every day at {t}.": ["आठवण सुरू आहे. रोज {t} ला सूचना मिळेल.", "याद चालू है। रोज़ {t} पर सूचना मिलेगी।", "રિમાઇન્ડર ચાલુ છે. રોજ {t} એ સૂચના મળશે.", "ਯਾਦ-ਪੱਤਰ ਚਾਲੂ ਹੈ। ਰੋਜ਼ {t} ਤੇ ਸੂਚਨਾ ਮਿਲੇਗੀ।", "நினைவூட்டல் இயங்குகிறது. தினமும் {t} மணிக்கு அறிவிப்பு வரும்.", "రిమైండర్ ఆన్‌లో ఉంది. ప్రతిరోజూ {t} కి నోటిఫికేషన్ వస్తుంది.", "ರಿಮೈಂಡರ್ ಆನ್ ಆಗಿದೆ. ಪ್ರತಿದಿನ {t} ಕ್ಕೆ ಅಧಿಸೂಚನೆ ಬರುತ್ತದೆ."],
@@ -39,7 +38,6 @@ REM = '''<div class="card" id="remcard" hidden><!-- BK-REM -->
     <label class="rem-row" for="rem-on"><span>Remind me to save my duty every day</span><input type="checkbox" id="rem-on" role="switch"></label>
     <label class="lbl" for="rem-time">Reminder time</label>
     <input type="time" class="name" id="rem-time" value="20:00">
-    <button type="button" class="btn ghost" id="rem-test">Send test reminder now</button>
     <p class="msg" id="rem-msg" role="status" aria-live="polite"></p>
   </div>
 ''' % BELL
@@ -53,14 +51,13 @@ CSS = '''
 .rem-row input{appearance:none;-webkit-appearance:none;width:52px;height:30px;flex:none;border-radius:999px;background:#c9c3dd;position:relative;cursor:pointer;transition:background .2s;margin:0}
 .rem-row input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
 .rem-row input:checked{background:#16a34a}.rem-row input:checked::after{transform:translateX(22px)}
-#remcard .btn{width:100%;margin-top:.8rem}
 '''
 rep("</head>", "<style>" + CSS + "</style></head>")
 
 JS = r'''
   /* BK-REM: daily reminder to save duty */
   var remBridge = (typeof window.AndroidBridge !== 'undefined' && window.AndroidBridge && window.AndroidBridge.setReminder);
-  var remOn = document.getElementById('rem-on'), remTime = document.getElementById('rem-time'), remMsg = document.getElementById('rem-msg'), remCard = document.getElementById('remcard'), remTest = document.getElementById('rem-test'), remLang = null;
+  var remOn = document.getElementById('rem-on'), remTime = document.getElementById('rem-time'), remMsg = document.getElementById('rem-msg'), remCard = document.getElementById('remcard'), remLang = null;
   function remLoad(){ try { var r = JSON.parse(localStorage.getItem('bk.rem.v1')); if (r && /^\d\d:\d\d$/.test(r.t)) return {on: !!r.on, t: r.t}; } catch (err) {} return {on: false, t: '20:00'}; }
   function remSave(){ try { localStorage.setItem('bk.rem.v1', JSON.stringify({on: remOn.checked, t: remTime.value || '20:00'})); } catch (err) {} }
   function t12(v){ var a = v.split(':'), h = +a[0]; return ((h % 12) || 12) + ':' + a[1] + ' ' + (h < 12 ? 'AM' : 'PM'); }
@@ -81,11 +78,6 @@ JS = r'''
     remLang = lang; if (remOn.checked) remPush();
     remOn.addEventListener('change', function(){ remSave(); remPush(); });
     remTime.addEventListener('change', function(){ remSave(); if (remOn.checked) remPush(); else remShow(''); });
-    remTest.addEventListener('click', function(){
-      var st = 'off';
-      try { st = window.AndroidBridge.testReminder(S("Save today's duty"), S("Add today's duty in BillKarta before you forget.")); } catch (err) {}
-      if (st === 'ok') { remMsg.textContent = ''; } else { remShow(st); }
-    });
     document.addEventListener('visibilitychange', function(){
       if (document.hidden || !remOn.checked) return;
       try { remShow(window.AndroidBridge.reminderStatus()); } catch (err) {}
